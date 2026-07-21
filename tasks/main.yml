@@ -1,6 +1,8 @@
 ---
-- include: create_users.yml
-  when: os_users|length > 0
+- name: Import tasks for creating users
+  include_tasks: create_users.yml
+  when: os_users is defined and os_users | length > 0
 
-- include: configure_ssh.yml
-  when: os_users|length > 0
+- name: Import tasks for configuring ssh
+  include_tasks: configure_ssh.yml
+  when: os_users is defined and os_users | length > 0
